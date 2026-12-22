@@ -6,7 +6,7 @@ None of the original code was used, and was written from scratch.
 body {
     --colorful-icon-color: var(--background-secondary);
     --colorful-icon-color-alt: var(--background-secondary-alt);
-    --colorful-frame-color: rgba(var(--anp-colorful-frame-color, var(--ctp-accent)), var(--anp-colorful-frame-opacity, 1));
+    --colorful-frame-color: rgb(var(--anp-colorful-frame-color, var(--ctp-accent)));
 }
 
 body.anp-colorful-frame-icon-toggle-light.theme-light,
@@ -53,8 +53,8 @@ body.anp-colorful-frame-icon-toggle-dark.theme-dark {
         &.anp-card-layout,
         &.anp-card-layout .workspace-tabs.mod-top,
         &.anp-card-layout .sidebar-toggle-button {
-            --tab-container-background: rgba(var(--anp-colorful-frame-color, var(--ctp-accent)), var(--anp-colorful-frame-opacity, 1));
-            --titlebar-background: rgba(var(--anp-colorful-frame-color, var(--ctp-accent)), var(--anp-colorful-frame-opacity, 1));
+            --tab-container-background: rgb(var(--anp-colorful-frame-color, var(--ctp-accent)));
+            --titlebar-background: rgb(var(--anp-colorful-frame-color, var(--ctp-accent)));
         }
 
         &.anp-card-layout .prompt {
@@ -101,8 +101,8 @@ body.anp-colorful-frame-icon-toggle-dark.theme-dark {
     &.anp-colorful-frame.anp-card-layout,
     &.anp-colorful-frame.anp-card-layout .workspace-tabs.mod-top,
     &.anp-colorful-frame.anp-card-layout .sidebar-toggle-button {
-        --tab-container-background: hsla(var(--anp-colorful-frame-color-hsl, var(--color-accent-hsl)), var(--anp-colorful-frame-opacity, 1));
-        --titlebar-background: hsla(var(--anp-colorful-frame-color-hsl, var(--color-accent-hsl)), var(--anp-colorful-frame-opacity, 1));
+        --tab-container-background: rgb(var(--anp-colorful-frame-color, var(--ctp-accent)));
+        --titlebar-background: rgb(var(--anp-colorful-frame-color, var(--ctp-accent)));
         ;
     }
 
@@ -258,7 +258,7 @@ body.anp-colorful-frame-icon-toggle-dark.theme-dark {
 
 .anp-colorful-frame:not(.anp-card-layout, .anp-border-layout).anp-mini-tab-toggle.is-focused .mod-active.mod-top .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
 .anp-colorful-frame:not(.anp-card-layout, .anp-border-layout).anp-mini-tab-toggle.is-focused .mod-active.mod-top .workspace-tab-header.is-active .workspace-tab-header-inner-title {
-    color: var(--background-primary);
+    color: var(--colorful-icon-color-alt);
 }
 
 //Fullscreen tweak
@@ -468,10 +468,10 @@ body.anp-colorful-frame .workspace-split .workspace-tab-header-container .worksp
     // --anp-colorful-frame-color holds an "r, g, b" triplet, so it only works inside
     // rgb()/rgba(); using it bare produced an invalid colour whenever a custom frame
     // colour was set.
-    --titlebar-background: rgba(var(--anp-colorful-frame-color, var(--ctp-accent)), var(--anp-colorful-frame-opacity, 1));
-    --titlebar-background-focused: rgba(var(--anp-colorful-frame-color, var(--ctp-accent)), var(--anp-colorful-frame-opacity, 1));
-    --titlebar-text-color: var(--background-primary);
-    --titlebar-text-color-focused: var(--background-secondary-alt);
+    --titlebar-background: rgb(var(--anp-colorful-frame-color, var(--ctp-accent)));
+    --titlebar-background-focused: rgb(var(--anp-colorful-frame-color, var(--ctp-accent)));
+    --titlebar-text-color: var(--colorful-icon-color);
+    --titlebar-text-color-focused: var(--colorful-icon-color-alt);
 }
 
 .anp-colorful-frame.is-frameless:not(.is-hidden-frameless) {
@@ -516,6 +516,12 @@ body.anp-colorful-frame.anp-border-layout {
 
     .workspace-tabs.mod-top {
         .workspace-tab-header-container {
+            --tab-text-color: var(--colorful-icon-color-alt);
+            --tab-text-color-focused: var(--colorful-icon-color-alt);
+            --tab-text-color-focused-active-current: var(--colorful-icon-color-alt);
+            --icon-color: var(--colorful-icon-color-alt);
+            --icon-color-hover: var(--colorful-icon-color);
+
             .clickable-icon {
                 --icon-color: var(--colorful-icon-color);
                 --icon-color-hover: var(--colorful-icon-color-alt);
@@ -531,6 +537,14 @@ body.anp-colorful-frame.anp-border-layout {
                 background-color: rgba(var(--ctp-crust), 0.3);
             }
         }
+
+        // Active tabs keep Obsidian's dark tab background, so their text stays light
+        // instead of inheriting the frame-contrast colour used for inactive tabs.
+        .workspace-tab-header.is-active,
+        .workspace-tab-header.is-active .workspace-tab-header-inner-close-button {
+            --tab-text-color-focused: var(--text-faint);
+            --tab-text-color-focused-active-current: var(--text-normal);
+        }
     }
 
     .workspace-split {
@@ -539,6 +553,9 @@ body.anp-colorful-frame.anp-border-layout {
         &.mod-left-split {
             .workspace-tabs.mod-top {
                 >.workspace-tab-header-container {
+                    --tab-text-color: var(--colorful-icon-color-alt);
+                    --tab-text-color-focused: var(--colorful-icon-color-alt);
+                    --tab-text-color-focused-active-current: var(--colorful-icon-color-alt);
                     --icon-color: var(--colorful-icon-color);
                     --icon-color-hover: var(--colorful-icon-color-alt);
                     --icon-color-active: var(--colorful-icon-color-alt);
@@ -564,6 +581,11 @@ body.anp-colorful-frame.anp-border-layout {
                     .is-focused .mod-active .workspace-tab-header.is-active .workspace-tab-header-inner-title {
                         color: var(--colorful-icon-color);
                     }
+
+                    .workspace-tab-header.is-active .workspace-tab-header-inner-close-button {
+                        --tab-text-color-focused: var(--text-faint);
+                        --tab-text-color-focused-active-current: var(--text-normal);
+                    }
                 }
             }
         }
@@ -575,7 +597,7 @@ body.anp-colorful-frame.anp-border-layout {
         .workspace-tab-header-status-container,
         .workspace-tab-header-inner-close-button,
         .workspace-tab-header-inner-icon {
-            color: var(--background-primary);
+            color: var(--colorful-icon-color-alt);
         }
     }
 }

@@ -98,7 +98,7 @@ When enabled, checkboxes can have more states than just checked and unchecked. T
 
 <p align="center"> <img src="assets/gh-colorful-frames-preview.webp"> </p>
 
-Originally adapted from Kepano's [Minimal](https://github.com/kepano/obsidian-minimal) theme, "colorful frame" adds some pop to your vault by displaying your accent color around the edges of the editor and preview panes. The accent color can be changed in the style settings.
+Originally adapted from Kepano's [Minimal](https://github.com/kepano/obsidian-minimal) theme, "colorful frame" adds some pop to your vault by displaying a color around the edges of the editor and preview panes. The frame color can be selected from the Catppuccin palette in the style settings (defaults to Mauve).
 
 ## Simplified markdown embeds
 
