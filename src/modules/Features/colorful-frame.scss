@@ -6,7 +6,10 @@ None of the original code was used, and was written from scratch.
 body {
     --colorful-icon-color: var(--background-secondary);
     --colorful-icon-color-alt: var(--background-secondary-alt);
-    --colorful-frame-color: rgb(var(--anp-colorful-frame-color, var(--ctp-accent)));
+    // The custom color picker (--anp-colorful-frame-color-custom) overrides the
+    // Catppuccin dropdown (--anp-colorful-frame-color); both hold "r, g, b" triplets.
+    --anp-colorful-frame-color-resolved: var(--anp-colorful-frame-color-custom, var(--anp-colorful-frame-color, var(--ctp-accent)));
+    --colorful-frame-color: rgb(var(--anp-colorful-frame-color-resolved));
 }
 
 body.anp-colorful-frame-icon-toggle-light.theme-light,
@@ -53,8 +56,8 @@ body.anp-colorful-frame-icon-toggle-dark.theme-dark {
         &.anp-card-layout,
         &.anp-card-layout .workspace-tabs.mod-top,
         &.anp-card-layout .sidebar-toggle-button {
-            --tab-container-background: rgb(var(--anp-colorful-frame-color, var(--ctp-accent)));
-            --titlebar-background: rgb(var(--anp-colorful-frame-color, var(--ctp-accent)));
+            --tab-container-background: rgb(var(--anp-colorful-frame-color-resolved));
+            --titlebar-background: rgb(var(--anp-colorful-frame-color-resolved));
         }
 
         &.anp-card-layout .prompt {
@@ -101,8 +104,8 @@ body.anp-colorful-frame-icon-toggle-dark.theme-dark {
     &.anp-colorful-frame.anp-card-layout,
     &.anp-colorful-frame.anp-card-layout .workspace-tabs.mod-top,
     &.anp-colorful-frame.anp-card-layout .sidebar-toggle-button {
-        --tab-container-background: rgb(var(--anp-colorful-frame-color, var(--ctp-accent)));
-        --titlebar-background: rgb(var(--anp-colorful-frame-color, var(--ctp-accent)));
+        --tab-container-background: rgb(var(--anp-colorful-frame-color-resolved));
+        --titlebar-background: rgb(var(--anp-colorful-frame-color-resolved));
         ;
     }
 
@@ -465,11 +468,11 @@ body.anp-colorful-frame .workspace-split .workspace-tab-header-container .worksp
 }
 
 .anp-colorful-frame {
-    // --anp-colorful-frame-color holds an "r, g, b" triplet, so it only works inside
-    // rgb()/rgba(); using it bare produced an invalid colour whenever a custom frame
+    // The frame colour variables hold an "r, g, b" triplet, so they only work inside
+    // rgb()/rgba(); using them bare produced an invalid colour whenever a custom frame
     // colour was set.
-    --titlebar-background: rgb(var(--anp-colorful-frame-color, var(--ctp-accent)));
-    --titlebar-background-focused: rgb(var(--anp-colorful-frame-color, var(--ctp-accent)));
+    --titlebar-background: rgb(var(--anp-colorful-frame-color-resolved));
+    --titlebar-background-focused: rgb(var(--anp-colorful-frame-color-resolved));
     --titlebar-text-color: var(--colorful-icon-color);
     --titlebar-text-color-focused: var(--colorful-icon-color-alt);
 }

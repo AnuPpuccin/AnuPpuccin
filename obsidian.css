@@ -2615,7 +2615,7 @@ settings:
 -
     id: anp-colorful-frame-color
     title: Colorful Frame Color
-    description: Select the frame colour. Defaults to Mauve.
+    description: Select the frame colour. Defaults to Mauve. Can be overridden with a custom color below.
     type: variable-select
     default: var(--ctp-mauve)
     options:
@@ -2697,6 +2697,15 @@ settings:
     -
         label: Crust
         value: var(--ctp-crust)
+-
+    id: anp-colorful-frame-color-custom
+    title: Custom Colorful Frame Color
+    description: Overrides the selected Catppuccin color. Leave empty to use the dropdown value.
+    type: variable-themed-color
+    format: "rgb-values"
+    opacity: false
+    default-light: '#'
+    default-dark: '#'
 
 # Workspace :: File Browser
 
@@ -8726,7 +8735,8 @@ None of the original code was used, and was written from scratch.
 body {
   --colorful-icon-color: var(--background-secondary);
   --colorful-icon-color-alt: var(--background-secondary-alt);
-  --colorful-frame-color: rgb(var(--anp-colorful-frame-color, var(--ctp-accent)));
+  --anp-colorful-frame-color-resolved: var(--anp-colorful-frame-color-custom, var(--anp-colorful-frame-color, var(--ctp-accent)));
+  --colorful-frame-color: rgb(var(--anp-colorful-frame-color-resolved));
 }
 
 body.anp-colorful-frame-icon-toggle-light.theme-light,
@@ -8750,8 +8760,8 @@ body.anp-colorful-frame-icon-toggle-dark.theme-dark {
   border-radius: 0 var(--radius-m) var(--radius-m) 0;
 }
 .anp-colorful-frame.anuppuccin-accent-toggle.anp-colorful-frame:not(.anp-card-layout, .anp-border-layout) .mod-top .workspace-tab-header-container, .anp-colorful-frame.anuppuccin-accent-toggle.anp-colorful-frame.anp-card-layout, .anp-colorful-frame.anuppuccin-accent-toggle.anp-colorful-frame.anp-card-layout .workspace-tabs.mod-top, .anp-colorful-frame.anuppuccin-accent-toggle.anp-colorful-frame.anp-card-layout .sidebar-toggle-button {
-  --tab-container-background: rgb(var(--anp-colorful-frame-color, var(--ctp-accent)));
-  --titlebar-background: rgb(var(--anp-colorful-frame-color, var(--ctp-accent)));
+  --tab-container-background: rgb(var(--anp-colorful-frame-color-resolved));
+  --titlebar-background: rgb(var(--anp-colorful-frame-color-resolved));
 }
 .anp-colorful-frame.anuppuccin-accent-toggle.anp-colorful-frame.anp-card-layout .prompt {
   --background-modifier-hover: rgba(var(--ctp-text), 0.075) ;
@@ -8771,8 +8781,8 @@ body.anp-colorful-frame-icon-toggle-dark.theme-dark {
   color: var(--color-accent);
 }
 .anp-colorful-frame:not(.anp-card-layout, .anp-border-layout) .mod-top .workspace-tab-header-container, .anp-colorful-frame.anp-colorful-frame.anp-card-layout, .anp-colorful-frame.anp-colorful-frame.anp-card-layout .workspace-tabs.mod-top, .anp-colorful-frame.anp-colorful-frame.anp-card-layout .sidebar-toggle-button {
-  --tab-container-background: rgb(var(--anp-colorful-frame-color, var(--ctp-accent)));
-  --titlebar-background: rgb(var(--anp-colorful-frame-color, var(--ctp-accent)));
+  --tab-container-background: rgb(var(--anp-colorful-frame-color-resolved));
+  --titlebar-background: rgb(var(--anp-colorful-frame-color-resolved));
 }
 .anp-colorful-frame.anp-card-layout {
   --divider-color-hover: var(--background-secondary-alt);
@@ -9052,8 +9062,8 @@ body.anp-colorful-frame .workspace-split .workspace-tab-header-container .worksp
 }
 
 .anp-colorful-frame {
-  --titlebar-background: rgb(var(--anp-colorful-frame-color, var(--ctp-accent)));
-  --titlebar-background-focused: rgb(var(--anp-colorful-frame-color, var(--ctp-accent)));
+  --titlebar-background: rgb(var(--anp-colorful-frame-color-resolved));
+  --titlebar-background-focused: rgb(var(--anp-colorful-frame-color-resolved));
   --titlebar-text-color: var(--colorful-icon-color);
   --titlebar-text-color-focused: var(--colorful-icon-color-alt);
 }

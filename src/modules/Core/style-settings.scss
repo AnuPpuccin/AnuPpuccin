@@ -2606,7 +2606,7 @@ settings:
 -
     id: anp-colorful-frame-color
     title: Colorful Frame Color
-    description: Select the frame colour. Defaults to Mauve.
+    description: Select the frame colour. Defaults to Mauve. Can be overridden with a custom color below.
     type: variable-select
     default: var(--ctp-mauve)
     options:
@@ -2688,6 +2688,15 @@ settings:
     -
         label: Crust
         value: var(--ctp-crust)
+-
+    id: anp-colorful-frame-color-custom
+    title: Custom Colorful Frame Color
+    description: Overrides the selected Catppuccin color. Leave empty to use the dropdown value.
+    type: variable-themed-color
+    format: "rgb-values"
+    opacity: false
+    default-light: '#'
+    default-dark: '#'
 
 # Workspace :: File Browser
 
