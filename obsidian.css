@@ -6456,7 +6456,7 @@ body.anp-card-layout:not(.is-phone) .workspace-split .workspace-leaf-content {
   border-radius: var(--anp-card-radius, var(--radius-xl));
   margin-bottom: var(--anp-card-layout-padding, 10px);
 }
-body.anp-card-layout:not(.is-phone) .workspace-split.mod-root .cm-scroller {
+body.anp-card-layout:not(.is-phone) .workspace-split.mod-root .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller {
   margin-top: 12px;
   padding-top: 20px;
 }
@@ -6479,7 +6479,7 @@ body.anp-border-layout {
   --anp-border-bottom-padding: var(--anp-border-padding, 20px);
   --tab-container-background: var(--card-background-color);
 }
-body.anp-border-layout:not(.is-mobile) .workspace-split.mod-root .cm-scroller {
+body.anp-border-layout:not(.is-mobile) .workspace-split.mod-root .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller {
   margin-top: 12px;
   padding-top: 20px;
 }

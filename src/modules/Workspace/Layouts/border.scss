@@ -21,7 +21,10 @@ body.anp-border-layout {
     // `.view-content > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller`
     // sets `padding: var(--file-margins)` with five classes and would otherwise keep
     // the 32px padding, pushing the text down with the margin.
-    &:not(.is-mobile) .workspace-split.mod-root .cm-scroller {
+    // Scope this to the editor's own scroller: Live Preview table cells have their own nested
+    // `.cm-scroller` elements, and the broad selector would otherwise stretch the active cell
+    // (https://github.com/AnuPpuccin/AnuPpuccin/discussions/401).
+    &:not(.is-mobile) .workspace-split.mod-root .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller {
         margin-top: 12px;
         padding-top: 20px;
     }

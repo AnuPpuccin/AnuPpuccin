@@ -236,7 +236,10 @@ body.anp-card-layout:not(.is-phone) {
 
     // The editor's scrollbar runs into the rounded top-right corner. Nudge the scroll container
     // down a little and take the same amount off its top padding so the text stays put.
-    .workspace-split.mod-root .cm-scroller {
+    // Scope this to the editor's own scroller: Live Preview table cells have their own nested
+    // `.cm-scroller` elements, and the broad selector would otherwise stretch the active cell
+    // (https://github.com/AnuPpuccin/AnuPpuccin/discussions/401).
+    .workspace-split.mod-root .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller {
         margin-top: 12px;
         padding-top: 20px;
     }
