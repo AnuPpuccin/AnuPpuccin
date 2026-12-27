@@ -606,16 +606,21 @@ $labels: (
     }
 }
 
-.anp-speech-bubble [data-task="0"],
-.anp-speech-bubble [data-task="1"],
-.anp-speech-bubble [data-task="2"],
-.anp-speech-bubble [data-task="3"],
-.anp-speech-bubble [data-task="4"],
-.anp-speech-bubble [data-task="5"],
-.anp-speech-bubble [data-task="6"],
-.anp-speech-bubble [data-task="7"],
-.anp-speech-bubble [data-task="8"],
-.anp-speech-bubble [data-task="9"] {
+/*------------SPEECH BUBBLES-----------*/
+/*----------------------------------
+A chat layout: `- [0]`–`- [7]` are the coloured bubbles and sit on the **right**
+like the messages you send, while `- [8]` (overlay0) and `- [9]` (surface1) are
+the grey ones and sit on the **left** like the messages you receive. Writing any
+of them as an ordered list item — `1. [0]` — flips that bubble to the other side.
+----------------------------------*/
+$speech-bubble-coloured: '[data-task="0"], [data-task="1"], [data-task="2"], [data-task="3"], [data-task="4"],'
+    + ' [data-task="5"], [data-task="6"], [data-task="7"]';
+
+$speech-bubble-neutral: '[data-task="8"], [data-task="9"]';
+
+$speech-bubble-all: $speech-bubble-coloured + ', ' + $speech-bubble-neutral;
+
+.anp-speech-bubble :is(#{$speech-bubble-all}) {
     // Obsidian indents reading-view list items by ~30px to leave room for the
     // bullet; the toggle hides the checkbox, so drop that indent and let the
     // bubble start exactly where the paragraph text starts
@@ -629,9 +634,9 @@ $labels: (
     --bold-color: var(--text-normal);
     --italic-color: var(--text-normal);
     // The palette's muted, faint, accent and code-comment colours are built to
-    // sit on the note background and melt into the pastel bubble (measured: a
-    // comment at ~1.05:1, an unresolved link at ~1.08:1), so derive them from
-    // the bubble's own ink instead.
+    // sit on the note background and melt into the bubble (measured: a comment
+    // at ~1.05:1, an unresolved link at ~1.08:1), so derive them from the
+    // bubble's own ink instead.
     --text-muted: color-mix(in srgb, var(--text-normal) 85%, transparent);
     --text-faint: color-mix(in srgb, var(--text-normal) 75%, transparent);
     --code-comment: color-mix(in srgb, var(--text-normal) 75%, transparent);
@@ -667,20 +672,36 @@ $labels: (
     }
 }
 
+// Sides: the coloured bubbles are the ones you send (right), the grey pair the
+// ones you receive (left); an ordered list item swaps the two.
+.anp-speech-bubble ul > :is(#{$speech-bubble-coloured}),
+.anp-speech-bubble ol > :is(#{$speech-bubble-neutral}) {
+    margin-inline-start: auto;
+    border-radius: 10px 3px 10px 10px;
+}
+
+// the list marker of an ordered bubble is never wanted; the number is the
+// "flip" flag, not something to read
+.anp-speech-bubble ol > :is(#{$speech-bubble-all}) {
+    list-style: none;
+}
+
+// A bubble carries its own spacing, so the list block around it must not add
+// any: mixing `-` and `1.` items otherwise puts 16px between a left and a right
+// bubble and 4px between two of a kind.
+.markdown-rendered :is(ul, ol):has(> :is(#{$speech-bubble-all})) {
+    margin-block: 0;
+}
+
 .theme-dark.anp-speech-bubble {
 
-    [data-task="0"],
-    [data-task="1"],
-    [data-task="2"],
-    [data-task="3"],
-    [data-task="4"],
-    [data-task="5"],
-    [data-task="6"],
-    [data-task="7"],
-    [data-task="8"],
-    [data-task="9"] {
+    // Only the coloured bubbles put dark ink on a pastel fill; the grey pair
+    // keeps the note's own (light) text colour.
+    :is(#{$speech-bubble-coloured}) {
         --text-normal: var(--background-primary);
+    }
 
+    :is(#{$speech-bubble-all}) {
         &::selection {
             background-color: rgba(var(--ctp-crust), 0.2);
             background: rgba(var(--ctp-crust), 0.2);
@@ -694,16 +715,7 @@ $labels: (
 
 .anp-speech-bubble .is-live-preview {
 
-    [data-task="0"],
-    [data-task="1"],
-    [data-task="2"],
-    [data-task="3"],
-    [data-task="4"],
-    [data-task="5"],
-    [data-task="6"],
-    [data-task="7"],
-    [data-task="8"],
-    [data-task="9"] {
+    :is(#{$speech-bubble-all}) {
         // The box of the bubble is applied in both states, so clicking a bubble
         // to edit it only swaps the colours: if the box went away on the active
         // line the line above would shift under the pointer mid-click.
@@ -711,6 +723,11 @@ $labels: (
         // visible to it (a margin is not) and the caret keeps landing on the
         // bubble that was clicked.
         padding-block: 5px;
+        // the box hugs the text in both states, so the grey band of the line
+        // being edited has the bubble's shape rather than the full column width;
+        // !important because Obsidian's `is-readable-line-width` rule caps
+        // `.cm-line` with four classes and would otherwise win
+        max-width: max-content !important;
         // CodeMirror writes `padding-inline-start` and a matching negative
         // `text-indent` inline on every list line (hanging indent), and inline
         // styles beat the theme, so both need !important to give the first line
@@ -731,13 +748,13 @@ $labels: (
         }
 
         &.cm-active {
-            border-radius: 0;
+            // the line being edited keeps the bubble's box and radius, so the
+            // shape stays put and only the colour turns grey
             --text-normal: rgb(var(--ctp-text));
             background: rgba(var(--ctp-surface1), 0.4);
         }
 
         &:not(.cm-active) {
-            max-width: max-content;
             // With the marker and checkbox hidden, Live Preview keeps the single
             // space that follows `- [0]` in the source, which pushed the first
             // line right of the wrapped ones. Pull the first line back by that
@@ -747,65 +764,75 @@ $labels: (
             text-indent: -0.22em !important;
         }
     }
-}
 
-/* Dirty Speech Bubble Fix */
-.anp-speech-bubble .HyperMD-task-line {
+    // same sides as reading view: coloured right, grey left, ordered flips it.
+    // Obsidian drops the `.cm-formatting-list-ul` marker span on a task line
+    // altogether, so the unordered case has to be "has no ordered marker".
+    // Obsidian also zeroes line margins with !important, so the pull to the
+    // right needs one too.
+    .cm-line:is(#{$speech-bubble-coloured}):not(:has(.cm-formatting-list-ol)),
+    .cm-line:is(#{$speech-bubble-neutral}):has(.cm-formatting-list-ol) {
+        margin-inline-start: auto !important;
+        border-radius: 10px 3px 10px 10px;
+    }
 
-    &[data-task="0"],
-    &[data-task="1"],
-    &[data-task="2"],
-    &[data-task="3"],
-    &[data-task="4"],
-    &[data-task="5"],
-    &[data-task="6"],
-    &[data-task="7"],
-    &[data-task="8"],
-    &[data-task="9"] {
-        text-indent: 0px;
+    // `.list-number` is the marker widget and `.cm-formatting-list-ol` the
+    // marker's source span. On an idle line Obsidian keeps the span in the
+    // layout — 12px wide and painted invisibly — which padded the bubble's left
+    // edge, so drop it while the line is not being edited. While it is, the
+    // marker is part of what you are editing and has to stay visible.
+    .cm-line:has(.cm-formatting-list-ol):is(#{$speech-bubble-all}) {
+        .list-number {
+            display: none;
+        }
+
+        &:not(.cm-active) {
+            .cm-formatting-list-ol {
+                display: none;
+            }
+        }
     }
 }
 
-.anp-speech-bubble [data-task="0"] {
-    background-color: rgba(var(--ctp-red), var(--anp-speech-bubble-opacity));
+/* Dirty Speech Bubble Fix */
+.anp-speech-bubble .HyperMD-task-line:is(#{$speech-bubble-all}) {
+    text-indent: 0px;
 }
 
-.anp-speech-bubble [data-task="1"] {
-    background-color: rgba(var(--ctp-peach), var(--anp-speech-bubble-opacity));
+// The coloured half of the palette, one hue per bubble; the grey pair below is
+// the receiving side of the conversation.
+$speech-bubble-colours: (
+    "0": "red",
+    "1": "peach",
+    "2": "yellow",
+    "3": "green",
+    "4": "teal",
+    "5": "sky",
+    "6": "blue",
+    "7": "mauve",
+);
+
+@each $task, $colour in $speech-bubble-colours {
+    .anp-speech-bubble [data-task="#{$task}"] {
+        background-color: rgba(var(--ctp-#{$colour}), var(--anp-speech-bubble-opacity));
+    }
 }
 
-.anp-speech-bubble [data-task="2"] {
-    background-color: rgba(var(--ctp-yellow), var(--anp-speech-bubble-opacity));
+// The grey pair keeps close to the page colour, so its light text holds up:
+// overlay0 at the usual bubble opacity lands at ~3.7:1, at 78% of it ~4.6:1.
+// (Relative, so the Style Settings opacity still scales it.)
+.anp-speech-bubble :is(#{$speech-bubble-neutral}) {
+    --anp-speech-bubble-opacity: calc(var(--anp-sp-op-dark, 0.9) * 0.78);
 }
 
-.anp-speech-bubble [data-task="3"] {
-    background-color: rgba(var(--ctp-green), var(--anp-speech-bubble-opacity));
-}
-
-.anp-speech-bubble [data-task="4"] {
-    background-color: rgba(var(--ctp-teal), var(--anp-speech-bubble-opacity));
-}
-
-.anp-speech-bubble [data-task="5"] {
-    background-color: rgba(var(--ctp-sky), var(--anp-speech-bubble-opacity));
-}
-
-.anp-speech-bubble [data-task="6"] {
-    background-color: rgba(var(--ctp-blue), var(--anp-speech-bubble-opacity));
-}
-
-.anp-speech-bubble [data-task="7"] {
-    background-color: rgba(var(--ctp-mauve), var(--anp-speech-bubble-opacity));
+.theme-light.anp-speech-bubble :is(#{$speech-bubble-neutral}) {
+    --anp-speech-bubble-opacity: calc(var(--anp-sp-op-light, 0.5) * 0.78);
 }
 
 .anp-speech-bubble [data-task="8"] {
-    background: linear-gradient(to right,
-            rgba(var(--ctp-red), var(--anp-speech-bubble-opacity)),
-            rgba(var(--ctp-yellow), var(--anp-speech-bubble-opacity)));
+    background-color: rgba(var(--ctp-overlay0), var(--anp-speech-bubble-opacity));
 }
 
 .anp-speech-bubble [data-task="9"] {
-    background: linear-gradient(to left,
-            rgba(var(--ctp-lavender), var(--anp-speech-bubble-opacity)),
-            rgba(var(--ctp-mauve), var(--anp-speech-bubble-opacity)));
+    background-color: rgba(var(--ctp-surface1), var(--anp-speech-bubble-opacity));
 }

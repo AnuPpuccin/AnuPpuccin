@@ -675,6 +675,7 @@ settings:
 -
     id: anp-speech-bubble
     title: Enable Speech Bubbles
+    description: "`- [0]`–`- [7]` coloured on the right, `- [8]`/`- [9]` grey on the left; `1. [x]` flips the side"
     type: class-toggle
 
 # File Editor & Markdown Elements :: Codeblocks
@@ -9683,16 +9684,14 @@ Icons were taken from Font Awesome: https://fontawesome.com/
   margin-right: calc(var(--checkbox-size) * 2.7);
 }
 
-.anp-speech-bubble [data-task="0"],
-.anp-speech-bubble [data-task="1"],
-.anp-speech-bubble [data-task="2"],
-.anp-speech-bubble [data-task="3"],
-.anp-speech-bubble [data-task="4"],
-.anp-speech-bubble [data-task="5"],
-.anp-speech-bubble [data-task="6"],
-.anp-speech-bubble [data-task="7"],
-.anp-speech-bubble [data-task="8"],
-.anp-speech-bubble [data-task="9"] {
+/*------------SPEECH BUBBLES-----------*/
+/*----------------------------------
+A chat layout: `- [0]`–`- [7]` are the coloured bubbles and sit on the **right**
+like the messages you send, while `- [8]` (overlay0) and `- [9]` (surface1) are
+the grey ones and sit on the **left** like the messages you receive. Writing any
+of them as an ordered list item — `1. [0]` — flips that bubble to the other side.
+----------------------------------*/
+.anp-speech-bubble :is([data-task="0"], [data-task="1"], [data-task="2"], [data-task="3"], [data-task="4"], [data-task="5"], [data-task="6"], [data-task="7"], [data-task="8"], [data-task="9"]) {
   margin-inline-start: 0;
   margin-block: 4px;
   padding: 5px 12px;
@@ -9712,152 +9711,77 @@ Icons were taken from Font Awesome: https://fontawesome.com/
   --link-unresolved-opacity: 0.9;
   --tag-color: var(--text-accent);
 }
-.anp-speech-bubble [data-task="0"] code:not([class*=language]),
-.anp-speech-bubble [data-task="1"] code:not([class*=language]),
-.anp-speech-bubble [data-task="2"] code:not([class*=language]),
-.anp-speech-bubble [data-task="3"] code:not([class*=language]),
-.anp-speech-bubble [data-task="4"] code:not([class*=language]),
-.anp-speech-bubble [data-task="5"] code:not([class*=language]),
-.anp-speech-bubble [data-task="6"] code:not([class*=language]),
-.anp-speech-bubble [data-task="7"] code:not([class*=language]),
-.anp-speech-bubble [data-task="8"] code:not([class*=language]),
-.anp-speech-bubble [data-task="9"] code:not([class*=language]) {
+.anp-speech-bubble :is([data-task="0"], [data-task="1"], [data-task="2"], [data-task="3"], [data-task="4"], [data-task="5"], [data-task="6"], [data-task="7"], [data-task="8"], [data-task="9"]) code:not([class*=language]) {
   --code-normal: var(--anp-code-text-color, rgb(var(--ctp-text)));
 }
-.anp-speech-bubble [data-task="0"] p,
-.anp-speech-bubble [data-task="1"] p,
-.anp-speech-bubble [data-task="2"] p,
-.anp-speech-bubble [data-task="3"] p,
-.anp-speech-bubble [data-task="4"] p,
-.anp-speech-bubble [data-task="5"] p,
-.anp-speech-bubble [data-task="6"] p,
-.anp-speech-bubble [data-task="7"] p,
-.anp-speech-bubble [data-task="8"] p,
-.anp-speech-bubble [data-task="9"] p {
+.anp-speech-bubble :is([data-task="0"], [data-task="1"], [data-task="2"], [data-task="3"], [data-task="4"], [data-task="5"], [data-task="6"], [data-task="7"], [data-task="8"], [data-task="9"]) p {
   margin-top: 0;
   margin-bottom: 0;
 }
-.anp-speech-bubble [data-task="0"] .task-list-item-checkbox,
-.anp-speech-bubble [data-task="1"] .task-list-item-checkbox,
-.anp-speech-bubble [data-task="2"] .task-list-item-checkbox,
-.anp-speech-bubble [data-task="3"] .task-list-item-checkbox,
-.anp-speech-bubble [data-task="4"] .task-list-item-checkbox,
-.anp-speech-bubble [data-task="5"] .task-list-item-checkbox,
-.anp-speech-bubble [data-task="6"] .task-list-item-checkbox,
-.anp-speech-bubble [data-task="7"] .task-list-item-checkbox,
-.anp-speech-bubble [data-task="8"] .task-list-item-checkbox,
-.anp-speech-bubble [data-task="9"] .task-list-item-checkbox {
+.anp-speech-bubble :is([data-task="0"], [data-task="1"], [data-task="2"], [data-task="3"], [data-task="4"], [data-task="5"], [data-task="6"], [data-task="7"], [data-task="8"], [data-task="9"]) .task-list-item-checkbox {
   display: none;
 }
-.anp-speech-bubble [data-task="0"]::selection,
-.anp-speech-bubble [data-task="1"]::selection,
-.anp-speech-bubble [data-task="2"]::selection,
-.anp-speech-bubble [data-task="3"]::selection,
-.anp-speech-bubble [data-task="4"]::selection,
-.anp-speech-bubble [data-task="5"]::selection,
-.anp-speech-bubble [data-task="6"]::selection,
-.anp-speech-bubble [data-task="7"]::selection,
-.anp-speech-bubble [data-task="8"]::selection,
-.anp-speech-bubble [data-task="9"]::selection {
+.anp-speech-bubble :is([data-task="0"], [data-task="1"], [data-task="2"], [data-task="3"], [data-task="4"], [data-task="5"], [data-task="6"], [data-task="7"], [data-task="8"], [data-task="9"])::selection {
   background-color: rgba(var(--ctp-text), 0.2);
 }
 
-.theme-dark.anp-speech-bubble [data-task="0"],
-.theme-dark.anp-speech-bubble [data-task="1"],
-.theme-dark.anp-speech-bubble [data-task="2"],
-.theme-dark.anp-speech-bubble [data-task="3"],
-.theme-dark.anp-speech-bubble [data-task="4"],
-.theme-dark.anp-speech-bubble [data-task="5"],
-.theme-dark.anp-speech-bubble [data-task="6"],
-.theme-dark.anp-speech-bubble [data-task="7"],
-.theme-dark.anp-speech-bubble [data-task="8"],
-.theme-dark.anp-speech-bubble [data-task="9"] {
+.anp-speech-bubble ul > :is([data-task="0"], [data-task="1"], [data-task="2"], [data-task="3"], [data-task="4"], [data-task="5"], [data-task="6"], [data-task="7"]),
+.anp-speech-bubble ol > :is([data-task="8"], [data-task="9"]) {
+  margin-inline-start: auto;
+  border-radius: 10px 3px 10px 10px;
+}
+
+.anp-speech-bubble ol > :is([data-task="0"], [data-task="1"], [data-task="2"], [data-task="3"], [data-task="4"], [data-task="5"], [data-task="6"], [data-task="7"], [data-task="8"], [data-task="9"]) {
+  list-style: none;
+}
+
+.markdown-rendered :is(ul, ol):has(> :is([data-task="0"], [data-task="1"], [data-task="2"], [data-task="3"], [data-task="4"], [data-task="5"], [data-task="6"], [data-task="7"], [data-task="8"], [data-task="9"])) {
+  margin-block: 0;
+}
+
+.theme-dark.anp-speech-bubble :is([data-task="0"], [data-task="1"], [data-task="2"], [data-task="3"], [data-task="4"], [data-task="5"], [data-task="6"], [data-task="7"]) {
   --text-normal: var(--background-primary);
 }
-.theme-dark.anp-speech-bubble [data-task="0"]::selection,
-.theme-dark.anp-speech-bubble [data-task="1"]::selection,
-.theme-dark.anp-speech-bubble [data-task="2"]::selection,
-.theme-dark.anp-speech-bubble [data-task="3"]::selection,
-.theme-dark.anp-speech-bubble [data-task="4"]::selection,
-.theme-dark.anp-speech-bubble [data-task="5"]::selection,
-.theme-dark.anp-speech-bubble [data-task="6"]::selection,
-.theme-dark.anp-speech-bubble [data-task="7"]::selection,
-.theme-dark.anp-speech-bubble [data-task="8"]::selection,
-.theme-dark.anp-speech-bubble [data-task="9"]::selection {
+.theme-dark.anp-speech-bubble :is([data-task="0"], [data-task="1"], [data-task="2"], [data-task="3"], [data-task="4"], [data-task="5"], [data-task="6"], [data-task="7"], [data-task="8"], [data-task="9"])::selection {
   background-color: rgba(var(--ctp-crust), 0.2);
   background: rgba(var(--ctp-crust), 0.2);
 }
-.theme-dark.anp-speech-bubble [data-task="0"],
-.theme-dark.anp-speech-bubble [data-task="1"],
-.theme-dark.anp-speech-bubble [data-task="2"],
-.theme-dark.anp-speech-bubble [data-task="3"],
-.theme-dark.anp-speech-bubble [data-task="4"],
-.theme-dark.anp-speech-bubble [data-task="5"],
-.theme-dark.anp-speech-bubble [data-task="6"],
-.theme-dark.anp-speech-bubble [data-task="7"],
-.theme-dark.anp-speech-bubble [data-task="8"],
-.theme-dark.anp-speech-bubble [data-task="9"] {
+.theme-dark.anp-speech-bubble :is([data-task="0"], [data-task="1"], [data-task="2"], [data-task="3"], [data-task="4"], [data-task="5"], [data-task="6"], [data-task="7"], [data-task="8"], [data-task="9"]) {
   transition: background-color 0.2s, background 0.2s, border-radius 0.2s;
 }
 
-.anp-speech-bubble .is-live-preview [data-task="0"],
-.anp-speech-bubble .is-live-preview [data-task="1"],
-.anp-speech-bubble .is-live-preview [data-task="2"],
-.anp-speech-bubble .is-live-preview [data-task="3"],
-.anp-speech-bubble .is-live-preview [data-task="4"],
-.anp-speech-bubble .is-live-preview [data-task="5"],
-.anp-speech-bubble .is-live-preview [data-task="6"],
-.anp-speech-bubble .is-live-preview [data-task="7"],
-.anp-speech-bubble .is-live-preview [data-task="8"],
-.anp-speech-bubble .is-live-preview [data-task="9"] {
+.anp-speech-bubble .is-live-preview :is([data-task="0"], [data-task="1"], [data-task="2"], [data-task="3"], [data-task="4"], [data-task="5"], [data-task="6"], [data-task="7"], [data-task="8"], [data-task="9"]) {
   padding-block: 5px;
+  max-width: max-content !important;
   padding-inline: 12px !important;
   text-indent: 0 !important;
   border-block: 2px solid transparent;
   background-clip: padding-box;
 }
-.anp-speech-bubble .is-live-preview [data-task="0"] .task-list-label,
-.anp-speech-bubble .is-live-preview [data-task="1"] .task-list-label,
-.anp-speech-bubble .is-live-preview [data-task="2"] .task-list-label,
-.anp-speech-bubble .is-live-preview [data-task="3"] .task-list-label,
-.anp-speech-bubble .is-live-preview [data-task="4"] .task-list-label,
-.anp-speech-bubble .is-live-preview [data-task="5"] .task-list-label,
-.anp-speech-bubble .is-live-preview [data-task="6"] .task-list-label,
-.anp-speech-bubble .is-live-preview [data-task="7"] .task-list-label,
-.anp-speech-bubble .is-live-preview [data-task="8"] .task-list-label,
-.anp-speech-bubble .is-live-preview [data-task="9"] .task-list-label {
+.anp-speech-bubble .is-live-preview :is([data-task="0"], [data-task="1"], [data-task="2"], [data-task="3"], [data-task="4"], [data-task="5"], [data-task="6"], [data-task="7"], [data-task="8"], [data-task="9"]) .task-list-label {
   margin-inline-start: 0;
 }
-.anp-speech-bubble .is-live-preview [data-task="0"].cm-active,
-.anp-speech-bubble .is-live-preview [data-task="1"].cm-active,
-.anp-speech-bubble .is-live-preview [data-task="2"].cm-active,
-.anp-speech-bubble .is-live-preview [data-task="3"].cm-active,
-.anp-speech-bubble .is-live-preview [data-task="4"].cm-active,
-.anp-speech-bubble .is-live-preview [data-task="5"].cm-active,
-.anp-speech-bubble .is-live-preview [data-task="6"].cm-active,
-.anp-speech-bubble .is-live-preview [data-task="7"].cm-active,
-.anp-speech-bubble .is-live-preview [data-task="8"].cm-active,
-.anp-speech-bubble .is-live-preview [data-task="9"].cm-active {
-  border-radius: 0;
+.anp-speech-bubble .is-live-preview :is([data-task="0"], [data-task="1"], [data-task="2"], [data-task="3"], [data-task="4"], [data-task="5"], [data-task="6"], [data-task="7"], [data-task="8"], [data-task="9"]).cm-active {
   --text-normal: rgb(var(--ctp-text));
   background: rgba(var(--ctp-surface1), 0.4);
 }
-.anp-speech-bubble .is-live-preview [data-task="0"]:not(.cm-active),
-.anp-speech-bubble .is-live-preview [data-task="1"]:not(.cm-active),
-.anp-speech-bubble .is-live-preview [data-task="2"]:not(.cm-active),
-.anp-speech-bubble .is-live-preview [data-task="3"]:not(.cm-active),
-.anp-speech-bubble .is-live-preview [data-task="4"]:not(.cm-active),
-.anp-speech-bubble .is-live-preview [data-task="5"]:not(.cm-active),
-.anp-speech-bubble .is-live-preview [data-task="6"]:not(.cm-active),
-.anp-speech-bubble .is-live-preview [data-task="7"]:not(.cm-active),
-.anp-speech-bubble .is-live-preview [data-task="8"]:not(.cm-active),
-.anp-speech-bubble .is-live-preview [data-task="9"]:not(.cm-active) {
-  max-width: max-content;
+.anp-speech-bubble .is-live-preview :is([data-task="0"], [data-task="1"], [data-task="2"], [data-task="3"], [data-task="4"], [data-task="5"], [data-task="6"], [data-task="7"], [data-task="8"], [data-task="9"]):not(.cm-active) {
   text-indent: -0.22em !important;
+}
+.anp-speech-bubble .is-live-preview .cm-line:is([data-task="0"], [data-task="1"], [data-task="2"], [data-task="3"], [data-task="4"], [data-task="5"], [data-task="6"], [data-task="7"]):not(:has(.cm-formatting-list-ol)),
+.anp-speech-bubble .is-live-preview .cm-line:is([data-task="8"], [data-task="9"]):has(.cm-formatting-list-ol) {
+  margin-inline-start: auto !important;
+  border-radius: 10px 3px 10px 10px;
+}
+.anp-speech-bubble .is-live-preview .cm-line:has(.cm-formatting-list-ol):is([data-task="0"], [data-task="1"], [data-task="2"], [data-task="3"], [data-task="4"], [data-task="5"], [data-task="6"], [data-task="7"], [data-task="8"], [data-task="9"]) .list-number {
+  display: none;
+}
+.anp-speech-bubble .is-live-preview .cm-line:has(.cm-formatting-list-ol):is([data-task="0"], [data-task="1"], [data-task="2"], [data-task="3"], [data-task="4"], [data-task="5"], [data-task="6"], [data-task="7"], [data-task="8"], [data-task="9"]):not(.cm-active) .cm-formatting-list-ol {
+  display: none;
 }
 
 /* Dirty Speech Bubble Fix */
-.anp-speech-bubble .HyperMD-task-line[data-task="0"], .anp-speech-bubble .HyperMD-task-line[data-task="1"], .anp-speech-bubble .HyperMD-task-line[data-task="2"], .anp-speech-bubble .HyperMD-task-line[data-task="3"], .anp-speech-bubble .HyperMD-task-line[data-task="4"], .anp-speech-bubble .HyperMD-task-line[data-task="5"], .anp-speech-bubble .HyperMD-task-line[data-task="6"], .anp-speech-bubble .HyperMD-task-line[data-task="7"], .anp-speech-bubble .HyperMD-task-line[data-task="8"], .anp-speech-bubble .HyperMD-task-line[data-task="9"] {
+.anp-speech-bubble .HyperMD-task-line:is([data-task="0"], [data-task="1"], [data-task="2"], [data-task="3"], [data-task="4"], [data-task="5"], [data-task="6"], [data-task="7"], [data-task="8"], [data-task="9"]) {
   text-indent: 0px;
 }
 
@@ -9893,12 +9817,20 @@ Icons were taken from Font Awesome: https://fontawesome.com/
   background-color: rgba(var(--ctp-mauve), var(--anp-speech-bubble-opacity));
 }
 
+.anp-speech-bubble :is([data-task="8"], [data-task="9"]) {
+  --anp-speech-bubble-opacity: calc(var(--anp-sp-op-dark, 0.9) * 0.78);
+}
+
+.theme-light.anp-speech-bubble :is([data-task="8"], [data-task="9"]) {
+  --anp-speech-bubble-opacity: calc(var(--anp-sp-op-light, 0.5) * 0.78);
+}
+
 .anp-speech-bubble [data-task="8"] {
-  background: linear-gradient(to right, rgba(var(--ctp-red), var(--anp-speech-bubble-opacity)), rgba(var(--ctp-yellow), var(--anp-speech-bubble-opacity)));
+  background-color: rgba(var(--ctp-overlay0), var(--anp-speech-bubble-opacity));
 }
 
 .anp-speech-bubble [data-task="9"] {
-  background: linear-gradient(to left, rgba(var(--ctp-lavender), var(--anp-speech-bubble-opacity)), rgba(var(--ctp-mauve), var(--anp-speech-bubble-opacity)));
+  background-color: rgba(var(--ctp-surface1), var(--anp-speech-bubble-opacity));
 }
 
 .anp-codeblock-numbers .HyperMD-codeblock-begin {

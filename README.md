@@ -56,7 +56,7 @@ Bold and italic colors can be toggled on and off and can be customised according
 
 <p align="center"> <img src="assets/gh-checkbox-preview.webp"> </p>
 
-When enabled, checkboxes can have more states than just checked and unchecked. The speech bubble states (`- [0]` – `- [9]`) render your checkbox as a colored speech bubble. The following table shows the available states and their syntax:
+When enabled, checkboxes can have more states than just checked and unchecked. The speech bubble states lay a conversation out like a chat app: `- [0]` - `- [7]` are the coloured bubbles and sit on the right like the messages you send, while `- [8]` (overlay0) and `- [9]` (surface1) are grey with light text and sit on the left like the messages you receive. Writing any of them as an ordered list item (`1. [0]`) flips that bubble to the other side. The following table shows the available states and their syntax:
 
 | Syntax  | Description     |
 | ------- | --------------- |
@@ -83,16 +83,17 @@ When enabled, checkboxes can have more states than just checked and unchecked. T
 | `- [w]` | Win             |
 | `- [k]` | Key             |
 | `- [f]` | Fire            |
-| `- [0]` | Speech bubble 0 |
-| `- [1]` | Speech bubble 1 |
-| `- [2]` | Speech bubble 2 |
-| `- [3]` | Speech bubble 3 |
-| `- [4]` | Speech bubble 4 |
-| `- [5]` | Speech bubble 5 |
-| `- [6]` | Speech bubble 6 |
-| `- [7]` | Speech bubble 7 |
-| `- [8]` | Speech bubble 8 |
-| `- [9]` | Speech bubble 9 |
+| `- [0]` | Speech bubble 0 : coloured, right-hand side |
+| `- [1]` | Speech bubble 1 : coloured, right-hand side |
+| `- [2]` | Speech bubble 2 : coloured, right-hand side |
+| `- [3]` | Speech bubble 3 : coloured, right-hand side |
+| `- [4]` | Speech bubble 4 : coloured, right-hand side |
+| `- [5]` | Speech bubble 5 : coloured, right-hand side |
+| `- [6]` | Speech bubble 6 : coloured, right-hand side |
+| `- [7]` | Speech bubble 7 : coloured, right-hand side |
+| `- [8]` | Speech bubble 8 : overlay0, left-hand side |
+| `- [9]` | Speech bubble 9 : surface1, left-hand side |
+| `1. [0]` - `1. [9]` | The same bubbles on the other side |
 
 ## Colorful Frame
 
@@ -190,9 +191,9 @@ Start from the [palette template](palettes/template.css). A dark palette looks l
 
 Notes:
 - Colors are comma-separated `r, g, b` triplets (no `rgb()` wrapper).
-- Keep **both** selectors — the second one makes Style Settings' themed color pickers show your palette.
+- Keep **both** selectors, the second one makes Style Settings' themed color pickers show your palette.
 - Use `.theme-light.ctp-custom` instead (or in addition) for a light palette.
-- If you install several palettes, only enable one snippet at a time — they all target the same `ctp-custom` class.
+- If you install several palettes, only enable one snippet at a time, they all target the same `ctp-custom` class.
 - If **Custom Snippet** is selected but no snippet defines it, the theme falls back to the default palette.
 
 ### Self-contained palettes
