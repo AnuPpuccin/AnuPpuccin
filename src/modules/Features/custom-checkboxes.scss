@@ -616,13 +616,42 @@ $labels: (
 .anp-speech-bubble [data-task="7"],
 .anp-speech-bubble [data-task="8"],
 .anp-speech-bubble [data-task="9"] {
-    margin-inline-start: -15px;
-    padding: 3px 10px; //hacky but it works i guess
+    // Obsidian indents reading-view list items by ~30px to leave room for the
+    // bullet; the toggle hides the checkbox, so drop that indent and let the
+    // bubble start exactly where the paragraph text starts
+    margin-inline-start: 0;
+    // breathing room between two stacked bubbles
+    margin-block: 4px;
+    padding: 5px 12px; //hacky but it works i guess
     border-radius: 3px 10px 10px 10px;
     max-width: fit-content;
     color: var(--text-normal);
     --bold-color: var(--text-normal);
     --italic-color: var(--text-normal);
+    // The palette's muted, faint, accent and code-comment colours are built to
+    // sit on the note background and melt into the pastel bubble (measured: a
+    // comment at ~1.05:1, an unresolved link at ~1.08:1), so derive them from
+    // the bubble's own ink instead.
+    --text-muted: color-mix(in srgb, var(--text-normal) 85%, transparent);
+    --text-faint: color-mix(in srgb, var(--text-normal) 75%, transparent);
+    --code-comment: color-mix(in srgb, var(--text-normal) 75%, transparent);
+    --text-accent: color-mix(in srgb, rgb(var(--ctp-accent)) 20%, var(--text-normal));
+    --text-accent-hover: var(--text-accent);
+    --link-color: var(--text-accent);
+    --link-color-hover: var(--text-accent);
+    // Obsidian dims unresolved links to `--link-unresolved-opacity`, which on a
+    // bubble takes the link back under the contrast floor.
+    --link-unresolved-color: var(--text-accent);
+    --link-unresolved-opacity: 0.9;
+    --tag-color: var(--text-accent);
+
+    // Obsidian resolves inline-code colour to the element's own `--code-normal`,
+    // which it maps to the normal text colour — the dark bubble ink — while the
+    // code chip stays dark, so reading view painted code black on black. Give the
+    // chip's ink back (Live Preview already uses it and reads fine).
+    code:not([class*="language"]) {
+        --code-normal: var(--anp-code-text-color, rgb(var(--ctp-text)));
+    }
 
     p {
         margin-top: 0;
@@ -675,6 +704,32 @@ $labels: (
     [data-task="7"],
     [data-task="8"],
     [data-task="9"] {
+        // The box of the bubble is applied in both states, so clicking a bubble
+        // to edit it only swaps the colours: if the box went away on the active
+        // line the line above would shift under the pointer mid-click.
+        // CodeMirror measures a line's border box, so padding and border are
+        // visible to it (a margin is not) and the caret keeps landing on the
+        // bubble that was clicked.
+        padding-block: 5px;
+        // CodeMirror writes `padding-inline-start` and a matching negative
+        // `text-indent` inline on every list line (hanging indent), and inline
+        // styles beat the theme, so both need !important to give the first line
+        // the same inset as the wrapped ones.
+        padding-inline: 12px !important;
+        text-indent: 0 !important;
+        // Space between stacked bubbles is a border and not a margin for the
+        // same reason; `background-clip: padding-box` keeps the bubble colour (or
+        // the editing background) out of it. Borders do not collapse like
+        // margins, so each bubble contributes half of the visible gap.
+        border-block: 2px solid transparent;
+        background-clip: padding-box;
+        // Obsidian puts a -4px inline margin on the task label, which pulls
+        // the first line 4px left of the padding edge; drop it so both sides
+        // of the bubble keep the same inset.
+        .task-list-label {
+            margin-inline-start: 0;
+        }
+
         &.cm-active {
             border-radius: 0;
             --text-normal: rgb(var(--ctp-text));
@@ -683,6 +738,13 @@ $labels: (
 
         &:not(.cm-active) {
             max-width: max-content;
+            // With the marker and checkbox hidden, Live Preview keeps the single
+            // space that follows `- [0]` in the source, which pushed the first
+            // line right of the wrapped ones. Pull the first line back by that
+            // space (0.22em ≈ its advance in the text font; `text-indent` only
+            // ever applies to the first line, and reading view has no leading
+            // space in the first place).
+            text-indent: -0.22em !important;
         }
     }
 }

@@ -9693,13 +9693,36 @@ Icons were taken from Font Awesome: https://fontawesome.com/
 .anp-speech-bubble [data-task="7"],
 .anp-speech-bubble [data-task="8"],
 .anp-speech-bubble [data-task="9"] {
-  margin-inline-start: -15px;
-  padding: 3px 10px;
+  margin-inline-start: 0;
+  margin-block: 4px;
+  padding: 5px 12px;
   border-radius: 3px 10px 10px 10px;
   max-width: fit-content;
   color: var(--text-normal);
   --bold-color: var(--text-normal);
   --italic-color: var(--text-normal);
+  --text-muted: color-mix(in srgb, var(--text-normal) 85%, transparent);
+  --text-faint: color-mix(in srgb, var(--text-normal) 75%, transparent);
+  --code-comment: color-mix(in srgb, var(--text-normal) 75%, transparent);
+  --text-accent: color-mix(in srgb, rgb(var(--ctp-accent)) 20%, var(--text-normal));
+  --text-accent-hover: var(--text-accent);
+  --link-color: var(--text-accent);
+  --link-color-hover: var(--text-accent);
+  --link-unresolved-color: var(--text-accent);
+  --link-unresolved-opacity: 0.9;
+  --tag-color: var(--text-accent);
+}
+.anp-speech-bubble [data-task="0"] code:not([class*=language]),
+.anp-speech-bubble [data-task="1"] code:not([class*=language]),
+.anp-speech-bubble [data-task="2"] code:not([class*=language]),
+.anp-speech-bubble [data-task="3"] code:not([class*=language]),
+.anp-speech-bubble [data-task="4"] code:not([class*=language]),
+.anp-speech-bubble [data-task="5"] code:not([class*=language]),
+.anp-speech-bubble [data-task="6"] code:not([class*=language]),
+.anp-speech-bubble [data-task="7"] code:not([class*=language]),
+.anp-speech-bubble [data-task="8"] code:not([class*=language]),
+.anp-speech-bubble [data-task="9"] code:not([class*=language]) {
+  --code-normal: var(--anp-code-text-color, rgb(var(--ctp-text)));
 }
 .anp-speech-bubble [data-task="0"] p,
 .anp-speech-bubble [data-task="1"] p,
@@ -9777,6 +9800,34 @@ Icons were taken from Font Awesome: https://fontawesome.com/
   transition: background-color 0.2s, background 0.2s, border-radius 0.2s;
 }
 
+.anp-speech-bubble .is-live-preview [data-task="0"],
+.anp-speech-bubble .is-live-preview [data-task="1"],
+.anp-speech-bubble .is-live-preview [data-task="2"],
+.anp-speech-bubble .is-live-preview [data-task="3"],
+.anp-speech-bubble .is-live-preview [data-task="4"],
+.anp-speech-bubble .is-live-preview [data-task="5"],
+.anp-speech-bubble .is-live-preview [data-task="6"],
+.anp-speech-bubble .is-live-preview [data-task="7"],
+.anp-speech-bubble .is-live-preview [data-task="8"],
+.anp-speech-bubble .is-live-preview [data-task="9"] {
+  padding-block: 5px;
+  padding-inline: 12px !important;
+  text-indent: 0 !important;
+  border-block: 2px solid transparent;
+  background-clip: padding-box;
+}
+.anp-speech-bubble .is-live-preview [data-task="0"] .task-list-label,
+.anp-speech-bubble .is-live-preview [data-task="1"] .task-list-label,
+.anp-speech-bubble .is-live-preview [data-task="2"] .task-list-label,
+.anp-speech-bubble .is-live-preview [data-task="3"] .task-list-label,
+.anp-speech-bubble .is-live-preview [data-task="4"] .task-list-label,
+.anp-speech-bubble .is-live-preview [data-task="5"] .task-list-label,
+.anp-speech-bubble .is-live-preview [data-task="6"] .task-list-label,
+.anp-speech-bubble .is-live-preview [data-task="7"] .task-list-label,
+.anp-speech-bubble .is-live-preview [data-task="8"] .task-list-label,
+.anp-speech-bubble .is-live-preview [data-task="9"] .task-list-label {
+  margin-inline-start: 0;
+}
 .anp-speech-bubble .is-live-preview [data-task="0"].cm-active,
 .anp-speech-bubble .is-live-preview [data-task="1"].cm-active,
 .anp-speech-bubble .is-live-preview [data-task="2"].cm-active,
@@ -9802,6 +9853,7 @@ Icons were taken from Font Awesome: https://fontawesome.com/
 .anp-speech-bubble .is-live-preview [data-task="8"]:not(.cm-active),
 .anp-speech-bubble .is-live-preview [data-task="9"]:not(.cm-active) {
   max-width: max-content;
+  text-indent: -0.22em !important;
 }
 
 /* Dirty Speech Bubble Fix */
