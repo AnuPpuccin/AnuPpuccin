@@ -1,7 +1,13 @@
+.DEFAULT_GOAL := build
+
 .PHONY: build
 build: ## Build CSS
 	sass src/base.scss theme.css --no-source-map --no-charset
 	sass src/base.scss obsidian.css --no-source-map --no-charset
+
+.PHONY: clean
+clean: ## Remove generated CSS files
+	$(RM) theme.css obsidian.css
 
 .PHONY: help
 help: ## Display help
