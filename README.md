@@ -133,7 +133,7 @@ Recommended: Install the [Style Settings](https://github.com/community-archive/o
 You can also install AnuPpuccin by cloning the github repo directly into your theme folder. This is recommended if you want to contribute to the theme or if you want to use the latest development version of the theme.
 Go to your theme folder (`.obsidian/themes`) and run:
 ```sh
-git clone git@github.com:AnuPpuccin/AnuPpuccin.git
+git clone https://github.com/AnuPpuccin/AnuPpuccin.git
 ```
 The theme folder must be named `AnuPpuccin` (matching `manifest.json`) for Obsidian to pick it up.
 
