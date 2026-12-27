@@ -49,6 +49,15 @@ body.anp-border-layout {
         --titlebar-background-focused: var(--card-background-color);
     }
 
+    &:not(.anp-colorful-frame) {
+
+        .titlebar,
+        .titlebar-button-container {
+            --titlebar-background: var(--card-background-color);
+            --titlebar-background-focused: var(--card-background-color);
+        }
+    }
+
     &.anp-fixed-status-bar {
         --anp-border-bottom-padding: calc(var(--anp-border-padding, 20px) - 18px);
     }

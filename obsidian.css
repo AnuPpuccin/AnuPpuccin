@@ -6327,6 +6327,11 @@ body.anp-card-layout .horizontal-main-container {
   --titlebar-background: var(--card-background-color);
   --titlebar-background-focused: var(--card-background-color);
 }
+body.anp-card-layout:not(.anp-colorful-frame) .titlebar,
+body.anp-card-layout:not(.anp-colorful-frame) .titlebar-button-container {
+  --titlebar-background: var(--card-background-color);
+  --titlebar-background-focused: var(--card-background-color);
+}
 body.anp-card-layout .workspace-tabs.mod-top:has(.obsidian-banner-wrapper) {
   --file-header-border: none;
 }
@@ -6491,6 +6496,11 @@ body.anp-border-layout .horizontal-main-container {
   --ribbon-background-collapsed: var(--card-background-color);
 }
 body.anp-border-layout .workspace-ribbon {
+  --titlebar-background: var(--card-background-color);
+  --titlebar-background-focused: var(--card-background-color);
+}
+body.anp-border-layout:not(.anp-colorful-frame) .titlebar,
+body.anp-border-layout:not(.anp-colorful-frame) .titlebar-button-container {
   --titlebar-background: var(--card-background-color);
   --titlebar-background-focused: var(--card-background-color);
 }
