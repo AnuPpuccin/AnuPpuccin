@@ -7757,12 +7757,12 @@ video {
   text-transform: var(--h6-variant);
 }
 
-.hide-comment-indicators .is-live-preview .cm-line:not(.cm-active) .cm-comment-start,
-.hide-comment-indicators .is-live-preview .cm-line:not(.cm-active) .cm-comment-end {
+.hide-comment-indicators .is-live-preview .cm-line:not(.cm-active):not(.HyperMD-codeblock) .cm-comment-start,
+.hide-comment-indicators .is-live-preview .cm-line:not(.cm-active):not(.HyperMD-codeblock) .cm-comment-end {
   display: none;
 }
 
-.hide-comments .is-live-preview .cm-line:not(.cm-active) .cm-comment {
+.hide-comments .is-live-preview .cm-line:not(.cm-active):not(.HyperMD-codeblock) .cm-comment {
   display: none;
 }
 
