@@ -7110,6 +7110,17 @@ Support me: https://buymeacoffee.com/AnubisNekhet
   color: var(--italic-color);
 }
 
+.anp-header-color-toggle .markdown-rendered :is(h1, h2, h3, h4, h5, h6) strong,
+.anp-header-color-toggle .markdown-rendered :is(h1, h2, h3, h4, h5, h6) b,
+.anp-header-color-toggle .markdown-rendered :is(h1, h2, h3, h4, h5, h6) em,
+.anp-header-color-toggle .markdown-rendered :is(h1, h2, h3, h4, h5, h6) i,
+.anp-header-color-toggle .cm-s-obsidian :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) span.cm-formatting-strong,
+.anp-header-color-toggle .cm-s-obsidian :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) span.cm-strong,
+.anp-header-color-toggle .cm-s-obsidian :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) span.cm-formatting-em,
+.anp-header-color-toggle .cm-s-obsidian :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) span.cm-em {
+  color: currentColor;
+}
+
 .markdown-rendered strong,
 .markdown-rendered b {
   font-weight: var(--bold-weight, 600);

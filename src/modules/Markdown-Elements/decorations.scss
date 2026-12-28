@@ -59,6 +59,22 @@
     }
 }
 
+// When custom heading colors are enabled, bold/italic text inside headings
+// keeps the heading color instead of the decoration colors
+.anp-header-color-toggle {
+
+    .markdown-rendered :is(h1, h2, h3, h4, h5, h6) strong,
+    .markdown-rendered :is(h1, h2, h3, h4, h5, h6) b,
+    .markdown-rendered :is(h1, h2, h3, h4, h5, h6) em,
+    .markdown-rendered :is(h1, h2, h3, h4, h5, h6) i,
+    .cm-s-obsidian :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) span.cm-formatting-strong,
+    .cm-s-obsidian :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) span.cm-strong,
+    .cm-s-obsidian :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) span.cm-formatting-em,
+    .cm-s-obsidian :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) span.cm-em {
+        color: currentColor;
+    }
+}
+
 .markdown-rendered strong,
 .markdown-rendered b {
     font-weight: var(--bold-weight, 600);
