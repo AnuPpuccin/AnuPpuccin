@@ -148,7 +148,6 @@ body:not(.anp-card-layout):not(.anp-border-layout) .workspace-ribbon.mod-primary
 	border-bottom: var(--tab-outline-width) solid var(--tab-outline-color);
 }
 
-body:is(.mod-windows, .mod-linux) .titlebar-button.mod-close:hover .svg-icon {
-	fill: rgb(var(--ctp-crust));
-	stroke: rgb(var(--ctp-crust));
+.titlebar-button.mod-close:hover {
+	color: rgb(var(--ctp-crust));
 }
