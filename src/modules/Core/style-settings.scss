@@ -668,6 +668,16 @@ settings:
     title: Enable Speech Bubbles
     description: "`- [0]`–`- [7]` coloured on the right, `- [8]`/`- [9]` grey on the left; `1. [x]` flips the side"
     type: class-toggle
+-
+    id: anp-speech-bubble-max-width
+    title: Speech Bubble Max Width
+    description: How much of the column a bubble may fill. Long, multi-line bubbles stop here instead of running into the opposite side; short ones still hug their text.
+    type: variable-number-slider
+    default: 80
+    format: "%"
+    min: 30
+    max: 100
+    step: 5
 
 # File Editor & Markdown Elements :: Codeblocks
 

@@ -629,7 +629,11 @@ $speech-bubble-all: $speech-bubble-coloured + ', ' + $speech-bubble-neutral;
     margin-block: 4px;
     padding: 5px 12px; //hacky but it works i guess
     border-radius: 3px 10px 10px 10px;
-    max-width: fit-content;
+    // Short bubbles hug their text (`fit-content`), but a long, multi-line one
+    // must stop before it reaches the other side of the note, so it is capped
+    // at a share of the column (`--anp-speech-bubble-max-width`).
+    width: fit-content;
+    max-width: var(--anp-speech-bubble-max-width, 80%);
     color: var(--text-normal);
     --bold-color: var(--text-normal);
     --italic-color: var(--text-normal);
@@ -727,7 +731,10 @@ $speech-bubble-all: $speech-bubble-coloured + ', ' + $speech-bubble-neutral;
         // being edited has the bubble's shape rather than the full column width;
         // !important because Obsidian's `is-readable-line-width` rule caps
         // `.cm-line` with four classes and would otherwise win
-        max-width: max-content !important;
+        width: max-content !important;
+        // ... and the same cap as reading view, so a wrapped bubble never
+        // runs into the opposite side
+        max-width: var(--anp-speech-bubble-max-width, 80%) !important;
         // CodeMirror writes `padding-inline-start` and a matching negative
         // `text-indent` inline on every list line (hanging indent), and inline
         // styles beat the theme, so both need !important to give the first line

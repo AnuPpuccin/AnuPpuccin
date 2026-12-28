@@ -677,6 +677,16 @@ settings:
     title: Enable Speech Bubbles
     description: "`- [0]`–`- [7]` coloured on the right, `- [8]`/`- [9]` grey on the left; `1. [x]` flips the side"
     type: class-toggle
+-
+    id: anp-speech-bubble-max-width
+    title: Speech Bubble Max Width
+    description: How much of the column a bubble may fill. Long, multi-line bubbles stop here instead of running into the opposite side; short ones still hug their text.
+    type: variable-number-slider
+    default: 80
+    format: "%"
+    min: 30
+    max: 100
+    step: 5
 
 # File Editor & Markdown Elements :: Codeblocks
 
@@ -9822,7 +9832,8 @@ of them as an ordered list item — `1. [0]` — flips that bubble to the other 
   margin-block: 4px;
   padding: 5px 12px;
   border-radius: 3px 10px 10px 10px;
-  max-width: fit-content;
+  width: fit-content;
+  max-width: var(--anp-speech-bubble-max-width, 80%);
   color: var(--text-normal);
   --bold-color: var(--text-normal);
   --italic-color: var(--text-normal);
@@ -9878,7 +9889,8 @@ of them as an ordered list item — `1. [0]` — flips that bubble to the other 
 
 .anp-speech-bubble .is-live-preview :is([data-task="0"], [data-task="1"], [data-task="2"], [data-task="3"], [data-task="4"], [data-task="5"], [data-task="6"], [data-task="7"], [data-task="8"], [data-task="9"]) {
   padding-block: 5px;
-  max-width: max-content !important;
+  width: max-content !important;
+  max-width: var(--anp-speech-bubble-max-width, 80%) !important;
   padding-inline: 12px !important;
   text-indent: 0 !important;
   border-block: 2px solid transparent;
