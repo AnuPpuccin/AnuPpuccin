@@ -368,7 +368,7 @@ AnuPpuccin includes Minimal's [Cards](https://github.com/kepano/obsidian-minimal
 AnuPpuccin is maintained by [Edvard](https://github.com/notnotnescap) and [Anubis](https://github.com/AnubisNekhet). If you want to contribute to AnuPpuccin, please submit a pull request or open an issue on this repository.
 
 ## If you like this theme
-You can support the theme on [Ko-Fi](https://ko-fi.com/erd) or [Buy Me a Coffee](https://www.buymeacoffee.com/anubisnekhet).
+You can support the me on [Ko-Fi](https://ko-fi.com/erd) or Anubis on [Buy Me a Coffee](https://www.buymeacoffee.com/anubisnekhet).
 
 # License
 
