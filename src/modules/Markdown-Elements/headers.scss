@@ -28,6 +28,7 @@ $accents: "rosewater", "flamingo", "pink", "mauve", "red", "maroon", "peach",
             &.anp-h#{$i}-#{$accent} {
 
                 .app-container,
+                .popover,
                 .print {
                     --h#{$i}-color: rgb(var(--ctp-#{$accent}));
                 }
