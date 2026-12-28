@@ -7104,9 +7104,15 @@ Support me: https://buymeacoffee.com/AnubisNekhet
 
 .cm-s-obsidian span.cm-formatting-strong, .cm-s-obsidian span.cm-strong {
   color: var(--bold-color);
+  font-weight: var(--bold-weight, 600);
 }
 .cm-s-obsidian span.cm-formatting-em, .cm-s-obsidian span.cm-em {
   color: var(--italic-color);
+}
+
+.markdown-rendered strong,
+.markdown-rendered b {
+  font-weight: var(--bold-weight, 600);
 }
 
 /*-Footnote-*/

@@ -50,12 +50,18 @@
     &.cm-formatting-strong,
     &.cm-strong {
         color: var(--bold-color);
+        font-weight: var(--bold-weight, 600);
     }
 
     &.cm-formatting-em,
     &.cm-em {
         color: var(--italic-color);
     }
+}
+
+.markdown-rendered strong,
+.markdown-rendered b {
+    font-weight: var(--bold-weight, 600);
 }
 
 /*-Footnote-*/
