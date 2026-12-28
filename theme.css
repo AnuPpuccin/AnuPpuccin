@@ -7115,6 +7115,12 @@ Support me: https://buymeacoffee.com/AnubisNekhet
   font-weight: var(--bold-weight, 600);
 }
 
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6) strong,
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6) b,
+.cm-s-obsidian :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) span.cm-strong {
+  font-weight: calc(var(--font-weight) + var(--bold-modifier));
+}
+
 /*-Footnote-*/
 sup[data-footnote-id] {
   font-size: var(--font-smallest);
@@ -7717,7 +7723,7 @@ video {
 
 .markdown-rendered h1,
 .HyperMD-header-1,
-.cm-header-1 {
+.cm-header-1:not(.cm-em) {
   font-style: var(--h1-style);
   font-variant: var(--h1-variant);
   text-transform: var(--h1-variant);
@@ -7725,7 +7731,7 @@ video {
 
 .markdown-rendered h2,
 .HyperMD-header-2,
-.cm-header-2 {
+.cm-header-2:not(.cm-em) {
   font-style: var(--h2-style);
   font-variant: var(--h2-variant);
   text-transform: var(--h2-variant);
@@ -7733,7 +7739,7 @@ video {
 
 .markdown-rendered h3,
 .HyperMD-header-3,
-.cm-header-3 {
+.cm-header-3:not(.cm-em) {
   font-style: var(--h3-style);
   font-variant: var(--h3-variant);
   text-transform: var(--h3-variant);
@@ -7741,7 +7747,7 @@ video {
 
 .markdown-rendered h4,
 .HyperMD-header-4,
-.cm-header-4 {
+.cm-header-4:not(.cm-em) {
   font-style: var(--h4-style);
   font-variant: var(--h4-variant);
   text-transform: var(--h4-variant);
@@ -7749,7 +7755,7 @@ video {
 
 .markdown-rendered h5,
 .HyperMD-header-5,
-.cm-header-5 {
+.cm-header-5:not(.cm-em) {
   font-style: var(--h5-style);
   font-variant: var(--h5-variant);
   text-transform: var(--h5-variant);
@@ -7757,7 +7763,7 @@ video {
 
 .markdown-rendered h6,
 .HyperMD-header-6,
-.cm-header-6 {
+.cm-header-6:not(.cm-em) {
   font-style: var(--h6-style);
   font-variant: var(--h6-variant);
   text-transform: var(--h6-variant);

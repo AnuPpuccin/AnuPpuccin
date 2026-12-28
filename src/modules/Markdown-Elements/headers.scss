@@ -94,7 +94,7 @@ $accents: "rosewater", "flamingo", "pink", "mauve", "red", "maroon", "peach",
 @for $i from 1 through 6 {
     .markdown-rendered h#{$i},
     .HyperMD-header-#{$i},
-    .cm-header-#{$i} {
+    .cm-header-#{$i}:not(.cm-em) {
         font-style: var(--h#{$i}-style);
         font-variant: var(--h#{$i}-variant);
         text-transform: var(--h#{$i}-variant);
