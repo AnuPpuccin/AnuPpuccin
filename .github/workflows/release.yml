@@ -58,5 +58,5 @@ jobs:
 
           gh release create "$tag" \
             --title="$tag" \
-            --generate-notes \
+            --notes-file CHANGELOG.md \
             manifest.json theme.css
